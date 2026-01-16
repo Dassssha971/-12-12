@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация | Траффик-Пульс РФ</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Registration Page Styles */
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2rem;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .auth-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            padding: 3rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .auth-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .auth-logo i {
+            font-size: 2.5rem;
+            color: #3b82f6;
+        }
+
+        .auth-logo span {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #1f2937;
+        }
+
+        .auth-title {
+            font-size: 1.5rem;
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-subtitle {
+            color: #6b7280;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            background: white;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-input.error {
+            border-color: #ef4444;
+        }
+
+        .form-error {
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        .form-error.show {
+            display: block;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #6b7280;
+            cursor: pointer;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-strength {
+            margin-top: 0.5rem;
+            height: 4px;
+            background: #e5e7eb;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .strength-bar {
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .strength-weak { background: #ef4444; width: 33%; }
+        .strength-medium { background: #f59e0b; width: 66%; }
+        .strength-strong { background: #10b981; width: 100%; }
+
+        .password-hints {
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .hint {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .hint.valid {
+            color: #10b981;
+        }
+
+        .hint.invalid {
+            color: #6b7280;
+        }
+
+        .terms-agreement {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .terms-agreement input {
+            margin-top: 0.25rem;
+        }
+
+        .terms-agreement label {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .terms-link {
+            color: #3b82f6;
+            text-decoration: none;
+        }
+
+        .terms-link:hover {
+            text-decoration: underline;
+        }
+
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+        }
+
+        .btn-primary:disabled {
+            background: #93c5fd;
+            cursor: not-allowed;
+        }
+
+        .btn-outline {
+            background: white;
+            color: #3b82f6;
+            border: 2px solid #3b82f6;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        .btn-outline:hover {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .auth-link {
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .auth-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Steps indicator */
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .steps::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #e5e7eb;
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+
+        .step {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            background: white;
+            border: 2px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #6b7280;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step.active {
+            background: #3b82f6;
+            border-color: #3b82f6;
+            color: white;
+        }
+
+        .step.completed {
+            background: #10b981;
+            border-color: #10b981;
+            color: white;
+        }
+
+        /* City selection step */
+        .city-selection-step {
+            display: none;
+        }
+
+        .city-selection-step.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .auth-card {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-container">
+            <div class="auth-card">
+                <!-- Steps Indicator -->
+                <div class="steps">
+                    <div class="step active" id="step1">1</div>
+                    <div class="step" id="step2">2</div>
+                </div>
+
+                <!-- Step 1: Account Information -->
+                <div class="auth-header" id="step1Content">
+                    <div class="auth-logo">
+                        <i class="fas fa-waves"></i>
+                        <span>Траффик-Пульс</span>
+                    </div>
+                    <h1 class="auth-title">Создание аккаунта</h1>
+                    <p class="auth-subtitle">Шаг 1: Основная информация</p>
+                </div>
+
+                <!-- Registration Form -->
+                <form id="registrationForm" action="register_process.php" method="POST">
+                    <!-- Step 1: Account Info -->
+                    <div class="form-step" id="formStep1">
+                        <div class="form-group">
+                            <label for="fullName" class="form-label">ФИО *</label>
+                            <input type="text" 
+                                   id="fullName" 
+                                   name="full_name"
+                                   class="form-input" 
+                                   placeholder="Иванов Иван Иванович"
+                                   required>
+                            <div class="form-error" id="nameError">
+                                Пожалуйста, введите ФИО
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email *</label>
+                            <input type="email" 
+                                   id="email" 
+                                   name="email"
+                                   class="form-input" 
+                                   placeholder="ваш@email.ru"
+                                   required>
+                            <div class="form-error" id="emailError">
+                                Пожалуйста, введите корректный email
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password" class="form-label">Пароль *</label>
+                            <div class="password-wrapper">
+                                <input type="password" 
+                                       id="password" 
+                                       name="password"
+                                       class="form-input" 
+                                       placeholder="Минимум 8 символов"
+                                       required
+                                       minlength="8">
+                                <button type="button" class="password-toggle" id="togglePassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="password-strength" id="passwordStrength">
+                                <div class="strength-bar" id="strengthBar"></div>
+                            </div>
+                            <div class="password-hints" id="passwordHints">
+                                <div class="hint invalid" id="lengthHint">
+                                    <i class="fas fa-circle"></i>
+                                    Минимум 8 символов
+                                </div>
+                                <div class="hint invalid" id="uppercaseHint">
+                                    <i class="fas fa-circle"></i>
+                                    Заглавные буквы
+                                </div>
+                                <div class="hint invalid" id="numberHint">
+                                    <i class="fas fa-circle"></i>
+                                    Цифры
+                                </div>
+                                <div class="hint invalid" id="specialHint">
+                                    <i class="fas fa-circle"></i>
+                                    Специальные символы
+                                </div>
+                            </div>
+                            <div class="form-error" id="passwordError">
+                                Пароль не соответствует требованиям
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirmPassword" class="form-label">Подтверждение пароля *</label>
+                            <div class="password-wrapper">
+                                <input type="password" 
+                                       id="confirmPassword" 
+                                       name="confirm_password"
+                                       class="form-input" 
+                                       placeholder="Повторите пароль"
+                                       required>
+                                <button type="button" class="password-toggle" id="toggleConfirmPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="form-error" id="confirmPasswordError">
+                                Пароли не совпадают
+                            </div>
+                        </div>
+
+                        <div class="terms-agreement">
+                            <input type="checkbox" id="terms" name="terms" required>
+                            <label for="terms">
+                                Я соглашаюсь с 
+                                <a href="#" class="terms-link">Условиями использования</a> 
+                                и 
+                                <a href="#" class="terms-link">Политикой конфиденциальности</a>
+                            </label>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="city" class="form-label">Город *</label>
+                            <select id="city" name="city" class="form-input" required>
+                                <option value="">Выберите город</option>
+                                <option value="Москва">Москва</option>
+                                <option value="Санкт-Петербург">Санкт-Петербург</option>
+                                <option value="Казань">Казань</option>
+                                <option value="Новосибирск">Новосибирск</option>
+                                <option value="Екатеринбург">Екатеринбург</option>
+                                <option value="Нижний Новгород">Нижний Новгород</option>
+                                <option value="Красноярск">Красноярск</option>
+                                <option value="Челябинск">Челябинск</option>
+                                <option value="Самара">Самара</option>
+                                <option value="Омск">Омск</option>
+                                <option value="Ростов-на-Дону">Ростов-на-Дону</option>
+                                <option value="Уфа">Уфа</option>
+                                <option value="Воронеж">Воронеж</option>
+                                <option value="Пермь">Пермь</option>
+                                <option value="Волгоград">Волгоград</option>
+                                <option value="Другой">Другой город</option>
+                            </select>
+                            <div class="form-error" id="cityError">
+                                Пожалуйста, выберите город
+                            </div>
+                        </div>
+
+                        <div id="otherCityGroup" style="display: none;">
+                            <div class="form-group">
+                                <label for="otherCity" class="form-label">Укажите город</label>
+                                <input type="text" 
+                                       id="otherCity" 
+                                       name="other_city"
+                                       class="form-input" 
+                                       placeholder="Введите название города">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Тип аккаунта</label>
+                            <div class="account-type-options">
+                                <label class="account-type-option">
+                                    <input type="radio" name="account_type" value="user" checked>
+                                    <div class="account-type-card">
+                                        <i class="fas fa-user"></i>
+                                        <h4>Обычный пользователь</h4>
+                                        <p>Доступ к картам, пробкам, маршрутам</p>
+                                        <div class="account-features">
+                                            <span><i class="fas fa-check"></i> Карта трафика</span>
+                                            <span><i class="fas fa-check"></i> Маршруты</span>
+                                            <span><i class="fas fa-check"></i> Оповещения</span>
+                                        </div>
+                                    </div>
+                                </label>
+                                
+                                <label class="account-type-option">
+                                    <input type="radio" name="account_type" value="analyst">
+                                    <div class="account-type-card">
+                                        <i class="fas fa-chart-line"></i>
+                                        <h4>Аналитик</h4>
+                                        <p>Расширенная аналитика и отчеты</p>
+                                        <div class="account-features">
+                                            <span><i class="fas fa-check"></i> Вся статистика</span>
+                                            <span><i class="fas fa-check"></i> Экспорт данных</span>
+                                            <span><i class="fas fa-check"></i> API доступ</span>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primary auth-button" id="registerBtn">
+                            <i class="fas fa-user-plus"></i>
+                            Зарегистрироваться
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Login Link -->
+                <div class="auth-footer">
+                    <p>Уже есть аккаунт? 
+                        <a href="login.html" class="auth-link">Войти</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Registration Page JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('registrationForm');
+            const citySelect = document.getElementById('city');
+            const otherCityGroup = document.getElementById('otherCityGroup');
+            const otherCityInput = document.getElementById('otherCity');
+            const passwordInput = document.getElementById('password');
+            const confirmPasswordInput = document.getElementById('confirmPassword');
+            const togglePassword = document.getElementById('togglePassword');
+            const toggleConfirmPassword = document.getElementById('toggleConfirmPassword');
+            const registerBtn = document.getElementById('registerBtn');
+
+            // Показать/скрыть поле для другого города
+            citySelect.addEventListener('change', function() {
+                if (this.value === 'Другой') {
+                    otherCityGroup.style.display = 'block';
+                    otherCityInput.required = true;
+                } else {
+                    otherCityGroup.style.display = 'none';
+                    otherCityInput.required = false;
+                }
+            });
+
+            // Переключение видимости пароля
+            togglePassword.addEventListener('click', function() {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                this.innerHTML = type === 'password' ? 
+                    '<i class="fas fa-eye"></i>' : 
+                    '<i class="fas fa-eye-slash"></i>';
+            });
+
+            // Переключение видимости подтверждения пароля
+            toggleConfirmPassword.addEventListener('click', function() {
+                const type = confirmPasswordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                confirmPasswordInput.setAttribute('type', type);
+                this.innerHTML = type === 'password' ? 
+                    '<i class="fas fa-eye"></i>' : 
+                    '<i class="fas fa-eye-slash"></i>';
+            });
+
+            // Проверка силы пароля
+            passwordInput.addEventListener('input', function(e) {
+                checkPasswordStrength(e.target.value);
+                checkPasswordMatch();
+            });
+
+            // Проверка совпадения паролей
+            confirmPasswordInput.addEventListener('input', checkPasswordMatch);
+
+            function checkPasswordStrength(password) {
+                const strengthBar = document.getElementById('strengthBar');
+                const hints = document.querySelectorAll('.hint');
+                
+                let strength = 0;
+                
+                // Check length
+                if (password.length >= 8) {
+                    hints[0].classList.remove('invalid');
+                    hints[0].classList.add('valid');
+                    strength += 25;
+                } else {
+                    hints[0].classList.remove('valid');
+                    hints[0].classList.add('invalid');
+                }
+                
+                // Check uppercase
+                if (/[A-ZА-Я]/.test(password)) {
+                    hints[1].classList.remove('invalid');
+                    hints[1].classList.add('valid');
+                    strength += 25;
+                } else {
+                    hints[1].classList.remove('valid');
+                    hints[1].classList.add('invalid');
+                }
+                
+                // Check numbers
+                if (/[0-9]/.test(password)) {
+                    hints[2].classList.remove('invalid');
+                    hints[2].classList.add('valid');
+                    strength += 25;
+                } else {
+                    hints[2].classList.remove('valid');
+                    hints[2].classList.add('invalid');
+                }
+                
+                // Check special characters
+                if (/[^A-Za-zА-Яа-я0-9]/.test(password)) {
+                    hints[3].classList.remove('invalid');
+                    hints[3].classList.add('valid');
+                    strength += 25;
+                } else {
+                    hints[3].classList.remove('valid');
+                    hints[3].classList.add('invalid');
+                }
+                
+                // Update strength bar
+                strengthBar.className = 'strength-bar';
+                if (strength <= 25) {
+                    strengthBar.classList.add('strength-weak');
+                } else if (strength <= 75) {
+                    strengthBar.classList.add('strength-medium');
+                } else {
+                    strengthBar.classList.add('strength-strong');
+                }
+            }
+
+            function checkPasswordMatch() {
+                const password = passwordInput.value;
+                const confirmPassword = confirmPasswordInput.value;
+                const errorElement = document.getElementById('confirmPasswordError');
+                
+                if (confirmPassword && password !== confirmPassword) {
+                    confirmPasswordInput.classList.add('error');
+                    errorElement.classList.add('show');
+                    return false;
+                } else {
+                    confirmPasswordInput.classList.remove('error');
+                    errorElement.classList.remove('show');
+                    return true;
+                }
+            }
+
+            // Валидация формы перед отправкой
+            form.addEventListener('submit', function(e) {
+                let isValid = true;
+                
+                // Проверка ФИО
+                const fullName = document.getElementById('fullName').value.trim();
+                if (fullName.length < 2) {
+                    document.getElementById('nameError').classList.add('show');
+                    document.getElementById('fullName').classList.add('error');
+                    isValid = false;
+                } else {
+                    document.getElementById('nameError').classList.remove('show');
+                    document.getElementById('fullName').classList.remove('error');
+                }
+                
+                // Проверка email
+                const email = document.getElementById('email').value.trim();
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    document.getElementById('emailError').classList.add('show');
+                    document.getElementById('email').classList.add('error');
+                    isValid = false;
+                } else {
+                    document.getElementById('emailError').classList.remove('show');
+                    document.getElementById('email').classList.remove('error');
+                }
+                
+                // Проверка пароля
+                const password = passwordInput.value;
+                if (password.length < 8) {
+                    document.getElementById('passwordError').classList.add('show');
+                    passwordInput.classList.add('error');
+                    isValid = false;
+                } else {
+                    document.getElementById('passwordError').classList.remove('show');
+                    passwordInput.classList.remove('error');
+                }
+                
+                // Проверка совпадения паролей
+                if (!checkPasswordMatch()) {
+                    isValid = false;
+                }
+                
+                // Проверка города
+                const city = citySelect.value;
+                if (!city) {
+                    document.getElementById('cityError').classList.add('show');
+                    citySelect.classList.add('error');
+                    isValid = false;
+                } else if (city === 'Другой' && !otherCityInput.value.trim()) {
+                    document.getElementById('cityError').classList.add('show');
+                    citySelect.classList.add('error');
+                    otherCityInput.classList.add('error');
+                    isValid = false;
+                } else {
+                    document.getElementById('cityError').classList.remove('show');
+                    citySelect.classList.remove('error');
+                    otherCityInput.classList.remove('error');
+                }
+                
+                if (!isValid) {
+                    e.preventDefault();
+                } else {
+                    // Показываем загрузку
+                    registerBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Регистрация...';
+                    registerBtn.disabled = true;
+                }
+            });
+        });
+
+        // Добавляем CSS для новых элементов
+        const style = document.createElement('style');
+        style.textContent = `
+            .account-type-options {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            @media (max-width: 480px) {
+                .account-type-options {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            .account-type-option input {
+                display: none;
+            }
+
+            .account-type-card {
+                padding: 1.5rem;
+                border: 2px solid #e5e7eb;
+                border-radius: 0.5rem;
+                cursor: pointer;
+                transition: all 0.2s ease;
+                text-align: center;
+            }
+
+            .account-type-card:hover {
+                border-color: #3b82f6;
+                transform: translateY(-2px);
+            }
+
+            .account-type-option input:checked + .account-type-card {
+                border-color: #3b82f6;
+                background: rgba(59, 130, 246, 0.1);
+            }
+
+            .account-type-card i {
+                font-size: 2rem;
+                color: #3b82f6;
+                margin-bottom: 1rem;
+            }
+
+            .account-type-card h4 {
+                margin-bottom: 0.5rem;
+                font-size: 1rem;
+            }
+
+            .account-type-card p {
+                color: #6b7280;
+                font-size: 0.875rem;
+                margin-bottom: 1rem;
+            }
+
+            .account-features {
+                display: flex;
+                flex-direction: column;
+                gap: 0.25rem;
+                font-size: 0.75rem;
+                color: #6b7280;
+            }
+
+            select.form-input {
+                appearance: none;
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+                background-repeat: no-repeat;
+                background-position: right 1rem center;
+                background-size: 1.5em;
+                padding-right: 2.5rem;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
